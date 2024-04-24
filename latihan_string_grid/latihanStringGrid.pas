@@ -71,15 +71,15 @@ begin
 
     //Rumus Jumlah Bayar
     jumlah_bayar :=
-    IntToStr(StrToInt(edt_harga.Text) *
-    StrToInt(edt_byk_barang.Text));
+    IntToStr(StrToInt(Cells[3,RowCount - 1]) *
+    StrToInt(Cells[4,RowCount - 1]));
 
     Cells[5,RowCount - 1] := jumlah_bayar;
 
     //Perulangan Menghitung Total
     total:=0;
     for i := 1 to RowCount - 1 do
-    total := total + StrToInt(jumlah_bayar);
+    total := total + StrToInt(Cells[5,i]);
   end;
 
   //Tampilkan totalnya ke Panel1
@@ -133,6 +133,8 @@ begin
   edt_harga.Clear;
   edt_byk_barang.Clear;
   Panel1.Caption:='0';
+
+  total:=0;
 end;
 
 end.
